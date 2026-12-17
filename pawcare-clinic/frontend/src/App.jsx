@@ -72,6 +72,16 @@ export default function App(){
     catch(error){setBanner({type:"err",text:error.message});setReport(null);}
   }
   const previewPrice=(form.cageType==="SMALL"?200000:250000)*Number(form.nights||0);
+  const previewRescheduleFee=()=>{
+    if(action?.type!=="reschedule"||today==="..."||!action.stay.checkInDate) return 0;
+    const oldDate=new Date(action.stay.checkInDate+"T00:00:00Z");
+    const systemDate=new Date(today+"T00:00:00Z");
+    const noticeDays=Math.round((oldDate-systemDate)/86400000);
+    if(noticeDays>=3) return 0;
+    if(noticeDays>=1) return Math.round(action.stay.totalPrice*0.15);
+    if(noticeDays===0) return Math.round(action.stay.totalPrice*0.30);
+    return 0;
+  };
 
   return <div>
     <h1>PawCare - Quản lý lịch lưu trú thú cưng</h1>
@@ -102,7 +112,7 @@ export default function App(){
       </tbody></table>}
     </div>
     {action&&<div className="modal-backdrop"><div className="modal"><h3>{action.type==="reschedule"?"Đổi lịch":action.type==="complete"?"Hoàn tất đơn":"Lịch sử đổi lịch"} #{action.stay.id}</h3>
-      {action.type==="reschedule"&&<><p>Ngày cũ: {action.stay.checkInDate} | Đã đổi: {action.stay.rescheduleCount}/2</p><input type="date" value={newDate} onChange={e=>setNewDate(e.target.value)} /><button onClick={reschedule}>Xác nhận đổi lịch</button></>}
+      {action.type==="reschedule"&&<><p>Ngày cũ: {action.stay.checkInDate} | Đã đổi: {action.stay.rescheduleCount}/2</p><p>Phí dự kiến: {formatVnd(previewRescheduleFee())}</p><input type="date" value={newDate} onChange={e=>setNewDate(e.target.value)} /><button onClick={reschedule}>Xác nhận đổi lịch</button></>}
       {action.type==="complete"&&<><p>Tổng tiền lưu trú: {formatVnd(action.stay.totalPrice)}</p><p>Tổng phí đổi lịch: {formatVnd(action.stay.totalFee)}</p><input placeholder="Mã loyalty (PAW10)" value={loyaltyCode} onChange={e=>setLoyaltyCode(e.target.value)} /><p>Thành tiền: {formatVnd(action.stay.totalPrice+action.stay.totalFee-(loyaltyCode.trim().toUpperCase()==="PAW10"&&action.stay.nights>=2?Math.min(Math.round(action.stay.totalPrice*0.1),100000):0))}</p><button onClick={complete}>Xác nhận hoàn tất</button></>}
       {action.type==="history"&&<>{history.length===0?<p>Chưa có lịch sử đổi lịch.</p>:<table><thead><tr><th>Cũ</th><th>Mới</th><th>Báo trước</th><th>Phí</th><th>Ngày thực hiện</th></tr></thead><tbody>{history.map((h,i)=><tr key={i}><td>{h.oldCheckInDate}</td><td>{h.newCheckInDate}</td><td>{h.noticeDays}</td><td>{formatVnd(h.fee)}</td><td>{h.rescheduledAt}</td></tr>)}</tbody></table>}</>}
       <button className="secondary" onClick={()=>setAction(null)}>Đóng</button>

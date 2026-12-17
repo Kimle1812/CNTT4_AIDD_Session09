@@ -2,6 +2,7 @@ CREATE DATABASE IF NOT EXISTS pawcare_db CHARACTER SET utf8mb4 COLLATE utf8mb4_u
 USE pawcare_db;
 
 DROP TABLE IF EXISTS reschedule_logs;
+DROP TABLE IF EXISTS stay_reschedule_history;
 DROP TABLE IF EXISTS stays;
 
 CREATE TABLE stays (
