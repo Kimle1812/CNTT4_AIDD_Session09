@@ -58,6 +58,20 @@ Backend khong ket noi duoc MySQL cho den khi runtime nhan duoc credential hop le
 Khong doc, khong ghi, khong in .env hoac password.
 ```
 
+Da kiem tra lan thu hai vao 2026-12-17:
+
+```text
+DB_URL: khong xuat hien trong process
+DB_USERNAME: khong xuat hien trong process
+DB_PASSWORD: khong xuat hien trong process
+PAWCARE_TODAY: khong xuat hien trong process
+
+MySQL80: Running
+Ket noi bang backend voi gia tri mac dinh: Access denied for user 'root'@'localhost' (using password: NO)
+```
+
+Vi du lieu xac thuc khong san sang trong process, viec dung curl/API/MySQL bi chan.
+
 ### Trien khai V1 trong ma nguon
 
 - GET /api/stays: danh sach sap tang id, tim ten gan dung, loc trang thai.
