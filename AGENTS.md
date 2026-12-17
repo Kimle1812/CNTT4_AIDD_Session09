@@ -1,0 +1,12 @@
+# PawCare Project Rules
+- Stack: Java 17, Spring Boot 3, Gradle, MySQL, React/Vite.
+- Keep ports 8080 and 5173.
+- Never open, print, modify, commit, or share `.env` or MySQL credentials.
+- Use `pawcare.today`, defaulting to `2026-12-20`; do not use `LocalDate.now()` for business rules.
+- MySQL is the only business-data source.
+- API errors use HTTP 400/404/409/500 and `{"error":"..."}`.
+- Keep sample-agent.diff unchanged.
+- Add focused tests for each implemented business area.
+- Use transactions and database locking for create, cancel, reschedule, and completion.
+- Do not DROP DATABASE, reset data, or alter the 9 sample stays unless explicitly authorized.
+- Review git status/diff before each commit and stage files explicitly.

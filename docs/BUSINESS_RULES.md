@@ -1,0 +1,22 @@
+# PawCare Business Rules
+- BR-001: Stay status is BOOKED, CANCELLED, or COMPLETED.
+- BR-002: Pet and owner names are trimmed before storage; pet search is trimmed and case-insensitive.
+- BR-003: Status filters accept only the three valid statuses.
+- BR-004: Cage types are SMALL and LARGE.
+- BR-005: Nights range from 1 through 30 and must be an integer.
+- BR-006: Dates use strict YYYY-MM-DD and must be valid calendar dates.
+- BR-007: Business TODAY comes from PAWCARE_TODAY, default 2026-12-20.
+- BR-008: Capacity is 4 booked stays for the same check-in date and cage type.
+- BR-009: SMALL is 200000 VND/night; LARGE is 250000 VND/night.
+- BR-010: Only BOOKED stays can be cancelled.
+- BR-011: Rescheduling requires a future, distinct date and an eligible BOOKED stay.
+- BR-012: A stay may be rescheduled at most twice.
+- BR-013: Fees use 0% at 3+ notice days, 15% at 1-2 days, and 30% on TODAY. ROUND_HALF_UP gives integer VND.
+- BR-014: Every successful reschedule creates immutable history.
+- BR-015: Only BOOKED stays can be completed.
+- BR-016: PAW10 applies only to stays with at least 2 nights.
+- BR-017: PAW10 discount is 10% capped at 100000 VND.
+- BR-018: Final amount is totalPrice + totalFee - discount.
+- BR-019: Daily occupancy counts only BOOKED stays on check-in date.
+- BR-020: Daily revenue counts only COMPLETED stays on check-in date.
+- BR-021: Create, cancel, reschedule, and completion changes are transactional.
