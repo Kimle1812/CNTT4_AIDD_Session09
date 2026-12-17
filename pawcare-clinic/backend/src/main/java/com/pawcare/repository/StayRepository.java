@@ -17,10 +17,8 @@ public interface StayRepository extends JpaRepository<Stay, Long> {
   @Lock(LockModeType.PESSIMISTIC_WRITE)
   @Query("select s from Stay s where s.id = :id")
   Optional<Stay> findByIdForUpdate(@Param("id") Long id);
-  @Query(value="SELECT GET_LOCK(:lockName, 10)", nativeQuery=true)
-  Integer acquireNamedLock(@Param("lockName") String lockName);
-  @Query(value="SELECT RELEASE_LOCK(:lockName)", nativeQuery=true)
-  Integer releaseNamedLock(@Param("lockName") String lockName);
+  @Query(value="SELECT id FROM pawcare_capacity_lock WHERE id = 1 FOR UPDATE", nativeQuery=true)
+  List<Integer> lockCapacityGate();
   @Lock(LockModeType.PESSIMISTIC_WRITE)
   @Query("select s from Stay s where s.checkInDate = :date and s.kennelType = :cageType and s.status = com.pawcare.enums.StayStatus.BOOKED")
   List<Stay> findCapacityRowsForUpdate(@Param("date") LocalDate date, @Param("cageType") String cageType);

@@ -4,6 +4,7 @@ USE pawcare_db;
 DROP TABLE IF EXISTS reschedule_logs;
 DROP TABLE IF EXISTS stay_reschedule_history;
 DROP TABLE IF EXISTS stays;
+DROP TABLE IF EXISTS pawcare_capacity_lock;
 
 CREATE TABLE stays (
   id BIGINT AUTO_INCREMENT PRIMARY KEY,
@@ -50,3 +51,8 @@ CREATE TABLE stay_reschedule_history (
 );
 
 CREATE INDEX idx_stays_capacity ON stays (check_in_date, kennel_type, status);
+
+CREATE TABLE pawcare_capacity_lock (
+  id TINYINT PRIMARY KEY
+);
+INSERT INTO pawcare_capacity_lock (id) VALUES (1);

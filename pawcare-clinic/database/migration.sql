@@ -1,3 +1,5 @@
+USE pawcare_db;
+
 -- Run once against an existing pawcare_db database.
 -- This migration is intentionally non-destructive.
 SET @sql = (SELECT IF(COUNT(*) = 0,
@@ -51,3 +53,8 @@ PREPARE stmt FROM @sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;
 UPDATE stays
 SET final_amount = total_price + total_fee - discount
 WHERE status = 'COMPLETED' AND final_amount IS NULL;
+
+CREATE TABLE IF NOT EXISTS pawcare_capacity_lock (
+  id TINYINT PRIMARY KEY
+);
+INSERT IGNORE INTO pawcare_capacity_lock (id) VALUES (1);
